@@ -1,0 +1,481 @@
+{
+ "module": "m_vlsit_csr_uart",
+ "prefix": "uart",
+ "async": 0,
+ "event_sideband": 1,
+ "ip_version": {
+  "major": 1,
+  "minor": 0
+ },
+ "registers": [
+  {
+   "name": "uart_version",
+   "offset": "0x0",
+   "description": "UART version register. Reports the IP major and minor version numbers.",
+   "fields": [
+    {
+     "name": "ver_major",
+     "bits": "[31:16]",
+     "type": "ro",
+     "reset": "0x0001",
+     "description": "Major version number of the IP. Software reads it to select compatible driver behavior.\n\nUsage: Read at any time after reset; software never writes this field.\n\nValues:\n0x1 major version 1 (reset value).\n\nUnit: none.\n\nLimits: 16-bit unsigned value."
+    },
+    {
+     "name": "ver_minor",
+     "bits": "[15:0]",
+     "type": "ro",
+     "reset": "0x0000",
+     "description": "Minor version number of the IP. Software reads it to identify compatible additions.\n\nUsage: Read at any time after reset; software never writes this field.\n\nValues:\n0x0 minor version 0 (reset value).\n\nUnit: none.\n\nLimits: 16-bit unsigned value."
+    }
+   ]
+  },
+  {
+   "name": "uart_ctrl",
+   "offset": "0x4",
+   "description": "UART control register. Enables the transmitter and the receiver and selects internal loopback.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:3]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "loopback_en",
+     "bits": "[2]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Internal loopback enable. Connects the serial output of the transmitter to the serial input of the receiver inside the IP.\n\nUsage: Change only while tx_en and rx_en are 0 and uart_sts.tx_busy is 0. While set, the transmit pin is held high and the receive pin is ignored.\n\nValues:\n0x0 normal operation through the pins (reset value);\n0x1 internal loopback.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_en",
+     "bits": "[1]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receiver enable. Allows the receiver to search for a start bit and to store received bytes.\n\nUsage: Set after uart_baud is programmed. Clearing it discards a partly received frame at once and keeps the bytes already stored in the receive FIFO.\n\nValues:\n0x0 receiver disabled (reset value);\n0x1 receiver enabled.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_en",
+     "bits": "[0]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Transmitter enable. Allows the transmitter to take bytes from the transmit FIFO and send them.\n\nUsage: Set after uart_baud is programmed. Clearing it lets the current frame finish and keeps the remaining bytes in the transmit FIFO.\n\nValues:\n0x0 no new frame starts (reset value);\n0x1 transmitter enabled.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  },
+  {
+   "name": "uart_baud",
+   "offset": "0x8",
+   "description": "UART baud rate register. Sets the bit rate of the transmitter and the receiver.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:16]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "div",
+     "bits": "[15:0]",
+     "type": "rw",
+     "reset": "0x001B",
+     "description": "Baud rate divisor. Number of clock cycles between two sample ticks; one serial bit lasts 16 ticks.\n\nUsage: Program while tx_en and rx_en are 0 and uart_sts.tx_busy is 0. Compute it as the clock frequency divided by 16 times the baud rate, rounded to the nearest integer.\n\nValues:\n0x0 no tick, the serial engines stop;\n0x1 to 0x1A baud rates above 115200, outside the supported range;\n0x1B 115200 baud at 50 MHz (reset value);\n0x1C to 0x145 rates between 9600 and 115200 baud at 50 MHz;\n0x146 9600 baud at 50 MHz;\n0x147 to 0xFFFF rates below 9600 baud, outside the supported range.\n\nUnit: clock cycles per tick.\n\nLimits: supported range 0x1B to 0x146 at 50 MHz."
+    }
+   ]
+  },
+  {
+   "name": "uart_fifo_thr",
+   "offset": "0xC",
+   "description": "UART FIFO threshold register. Sets the FIFO levels that raise the threshold events.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:13]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "tx_thr",
+     "bits": "[12:8]",
+     "type": "rw",
+     "reset": "0x04",
+     "description": "Transmit FIFO threshold. The transmit threshold event is active while the FIFO holds this number of bytes or fewer.\n\nUsage: Program at any time; the new value takes effect in the next clock cycle. Used with uart_irq_en.tx_thr.\n\nValues:\n0x0 event while the FIFO is empty;\n0x1 to 0x3 event at 1 to 3 bytes or fewer;\n0x4 event at 4 bytes or fewer (reset value);\n0x5 to 0xF event at 5 to 15 bytes or fewer;\n0x10 to 0x1F event always active.\n\nUnit: bytes.\n\nLimits: useful range 0x0 to 0xF."
+    },
+    {
+     "name": "reserved",
+     "bits": "[7:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "rx_thr",
+     "bits": "[4:0]",
+     "type": "rw",
+     "reset": "0x08",
+     "description": "Receive FIFO threshold. The receive threshold event is active while the FIFO holds this number of bytes or more.\n\nUsage: Program at any time; the new value takes effect in the next clock cycle. Used with uart_irq_en.rx_thr.\n\nValues:\n0x0 event always active;\n0x1 to 0x7 event at 1 to 7 bytes or more;\n0x8 event at 8 bytes or more (reset value);\n0x9 to 0x10 event at 9 to 16 bytes or more;\n0x11 to 0x1F event never active.\n\nUnit: bytes.\n\nLimits: useful range 0x1 to 0x10."
+    }
+   ]
+  },
+  {
+   "name": "uart_cmd",
+   "offset": "0x10",
+   "description": "UART command register. Starts one-shot actions that hardware completes in one clock cycle.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:2]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "rx_clear",
+     "bits": "[1]",
+     "type": "rwi",
+     "reset": "0x0",
+     "description": "Receive FIFO clear command. Discards every byte stored in the receive FIFO.\n\nUsage: Write 1 to start; hardware returns the bit to 0 one clock cycle later. It does not clear any interrupt flag.\n\nValues:\n0x0 no action (reset value);\n0x1 empty the receive FIFO.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_clear",
+     "bits": "[0]",
+     "type": "rwi",
+     "reset": "0x0",
+     "description": "Transmit FIFO clear command. Discards every byte that waits in the transmit FIFO.\n\nUsage: Write 1 to start; hardware returns the bit to 0 one clock cycle later. A frame already on the line is not cut.\n\nValues:\n0x0 no action (reset value);\n0x1 empty the transmit FIFO.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  },
+  {
+   "name": "uart_sts",
+   "offset": "0x14",
+   "description": "UART status register. Reports the live FIFO levels and the activity of the serial engines.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:22]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "rx_full",
+     "bits": "[21]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receive FIFO full flag. The next good byte is lost if software does not read first.\n\nUsage: Read at any time; hardware updates it in every clock cycle.\n\nValues:\n0x0 fewer than 16 bytes stored (reset value);\n0x1 16 bytes stored.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_empty",
+     "bits": "[20]",
+     "type": "ro",
+     "reset": "0x1",
+     "description": "Receive FIFO empty flag. No received byte waits for software.\n\nUsage: Read before uart_rxdata when software polls; hardware updates it in every clock cycle.\n\nValues:\n0x0 at least one byte stored;\n0x1 no byte stored (reset value).\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_full",
+     "bits": "[19]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Transmit FIFO full flag. A byte written now is discarded by the hardware.\n\nUsage: Read before every write of uart_txdata; hardware updates it in every clock cycle.\n\nValues:\n0x0 room for at least one byte (reset value);\n0x1 16 bytes stored.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_empty",
+     "bits": "[18]",
+     "type": "ro",
+     "reset": "0x1",
+     "description": "Transmit FIFO empty flag. No byte waits to be sent; a frame can still be on the line.\n\nUsage: Use together with tx_busy to detect the end of a transmission.\n\nValues:\n0x0 at least one byte waits;\n0x1 no byte waits (reset value).\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_busy",
+     "bits": "[17]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receiver busy flag. The receiver is inside a frame or waits for the line to return high.\n\nUsage: Read at any time; hardware updates it in every clock cycle.\n\nValues:\n0x0 receiver idle (reset value);\n0x1 receiver active.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_busy",
+     "bits": "[16]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Transmitter busy flag. A frame is on the line, from the start bit to the end of the stop bit.\n\nUsage: Wait for tx_empty 1 and tx_busy 0 before changing uart_baud or loopback_en.\n\nValues:\n0x0 transmitter idle (reset value);\n0x1 frame in progress.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "reserved",
+     "bits": "[15:13]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "rx_level",
+     "bits": "[12:8]",
+     "type": "ro",
+     "reset": "0x00",
+     "description": "Receive FIFO level. Number of received bytes that wait for software.\n\nUsage: Read at any time to know how many reads of uart_rxdata return data.\n\nValues:\n0x0 empty (reset value);\n0x1 to 0xF 1 to 15 bytes;\n0x10 full, 16 bytes.\n\nUnit: bytes.\n\nLimits: 0x0 to 0x10."
+    },
+    {
+     "name": "reserved",
+     "bits": "[7:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "tx_level",
+     "bits": "[4:0]",
+     "type": "ro",
+     "reset": "0x00",
+     "description": "Transmit FIFO level. Number of bytes that wait to be sent, without the byte on the line.\n\nUsage: Read at any time; the free space is 16 minus this value.\n\nValues:\n0x0 empty (reset value);\n0x1 to 0xF 1 to 15 bytes;\n0x10 full, 16 bytes.\n\nUnit: bytes.\n\nLimits: 0x0 to 0x10."
+    }
+   ]
+  },
+  {
+   "name": "uart_txdata",
+   "offset": "0x18",
+   "description": "UART transmit data register. Adds one byte to the transmit FIFO on every write.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:8]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "data",
+     "bits": "[7:0]",
+     "type": "rw",
+     "reset": "0x00",
+     "description": "Transmit data byte. The byte is sent with its least significant bit first.\n\nUsage: Write one byte per access after checking uart_sts.tx_full. A write while the FIFO is full is discarded. A read returns the last written byte and sends nothing.\n\nValues:\n0x0 to 0xFF byte to send (reset value 0x0).\n\nUnit: none.\n\nLimits: write the full 32-bit word."
+    }
+   ]
+  },
+  {
+   "name": "uart_rxdata",
+   "offset": "0x1C",
+   "description": "UART receive data register. Returns and removes the oldest received byte on every read.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:9]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "valid",
+     "bits": "[8]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receive data valid flag. Tells whether the data field of the same read holds a received byte.\n\nUsage: Check it in the same read value as data; no separate status read is needed.\n\nValues:\n0x0 the FIFO was empty and data is 0 (reset value);\n0x1 data holds a received byte.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "data",
+     "bits": "[7:0]",
+     "type": "ro",
+     "reset": "0x00",
+     "description": "Receive data byte. Oldest byte of the receive FIFO, removed from the FIFO by this read.\n\nUsage: Read when a byte is expected; every read removes one byte, including a read made by a debugger.\n\nValues:\n0x0 to 0xFF received byte (reset value 0x0).\n\nUnit: none.\n\nLimits: meaningful only when valid is 1."
+    }
+   ]
+  },
+  {
+   "name": "uart_irq_raw",
+   "offset": "0x20",
+   "description": "UART raw interrupt register. Records every event until software clears it.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "frmerr",
+     "bits": "[4]",
+     "type": "w1c",
+     "reset": "0x0",
+     "description": "Framing error raw flag. A frame ended with a stop bit of 0 and its byte was discarded.\n\nUsage: Write 1 to clear after counting or reporting the error.\n\nValues:\n0x0 no event recorded (reset value);\n0x1 event recorded.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxlost",
+     "bits": "[3]",
+     "type": "w1c",
+     "reset": "0x0",
+     "description": "Receive overrun raw flag. A good byte arrived while the receive FIFO was full and was discarded.\n\nUsage: Write 1 to clear after reading the FIFO; the stored bytes are still correct.\n\nValues:\n0x0 no event recorded (reset value);\n0x1 event recorded.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_thr",
+     "bits": "[2]",
+     "type": "w1c",
+     "reset": "0x0",
+     "description": "Transmit threshold raw flag. The transmit FIFO holds uart_fifo_thr.tx_thr bytes or fewer.\n\nUsage: Refill the FIFO above the threshold, then write 1 to clear; the flag stays 1 while the condition holds. It becomes 1 shortly after reset because the FIFO is empty.\n\nValues:\n0x0 no event recorded (reset value);\n0x1 event recorded.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxidle",
+     "bits": "[1]",
+     "type": "w1c",
+     "reset": "0x0",
+     "description": "Receive idle timeout raw flag. Received bytes wait in the FIFO and no byte was stored or read for 40 bit times.\n\nUsage: Read the FIFO until it is empty, then write 1 to clear; the flag stays 1 while the condition holds.\n\nValues:\n0x0 no event recorded (reset value);\n0x1 event recorded.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_thr",
+     "bits": "[0]",
+     "type": "w1c",
+     "reset": "0x0",
+     "description": "Receive threshold raw flag. The receive FIFO holds uart_fifo_thr.rx_thr bytes or more.\n\nUsage: Read the FIFO below the threshold, then write 1 to clear; the flag stays 1 while the condition holds.\n\nValues:\n0x0 no event recorded (reset value);\n0x1 event recorded.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  },
+  {
+   "name": "uart_irq_en",
+   "offset": "0x24",
+   "description": "UART interrupt enable register. Selects the events that drive the interrupt output.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "frmerr",
+     "bits": "[4]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Framing error interrupt enable. Allows the raw flag of the same bit to drive the interrupt output.\n\nUsage: Program at any time; it does not change the raw flag.\n\nValues:\n0x0 interrupt masked (reset value);\n0x1 interrupt enabled.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxlost",
+     "bits": "[3]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive overrun interrupt enable. Allows the raw flag of the same bit to drive the interrupt output.\n\nUsage: Program at any time; it does not change the raw flag.\n\nValues:\n0x0 interrupt masked (reset value);\n0x1 interrupt enabled.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_thr",
+     "bits": "[2]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Transmit threshold interrupt enable. Allows the raw flag of the same bit to drive the interrupt output.\n\nUsage: Program at any time; it does not change the raw flag.\n\nValues:\n0x0 interrupt masked (reset value);\n0x1 interrupt enabled.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxidle",
+     "bits": "[1]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive idle timeout interrupt enable. Allows the raw flag of the same bit to drive the interrupt output.\n\nUsage: Program at any time; it does not change the raw flag.\n\nValues:\n0x0 interrupt masked (reset value);\n0x1 interrupt enabled.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_thr",
+     "bits": "[0]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive threshold interrupt enable. Allows the raw flag of the same bit to drive the interrupt output.\n\nUsage: Program at any time; it does not change the raw flag.\n\nValues:\n0x0 interrupt masked (reset value);\n0x1 interrupt enabled.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  },
+  {
+   "name": "uart_irq_inj",
+   "offset": "0x28",
+   "description": "UART interrupt injection register. Sets raw interrupt flags for software tests.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "frmerr",
+     "bits": "[4]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Framing error interrupt injection. A change from 0 to 1 sets the raw flag of the same bit for software tests.\n\nUsage: Write 0 and then 1 for every injection; the level alone has no effect.\n\nValues:\n0x0 ready for the next injection (reset value);\n0x1 injection done on the change from 0 to 1.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxlost",
+     "bits": "[3]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive overrun interrupt injection. A change from 0 to 1 sets the raw flag of the same bit for software tests.\n\nUsage: Write 0 and then 1 for every injection; the level alone has no effect.\n\nValues:\n0x0 ready for the next injection (reset value);\n0x1 injection done on the change from 0 to 1.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_thr",
+     "bits": "[2]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Transmit threshold interrupt injection. A change from 0 to 1 sets the raw flag of the same bit for software tests.\n\nUsage: Write 0 and then 1 for every injection; the level alone has no effect.\n\nValues:\n0x0 ready for the next injection (reset value);\n0x1 injection done on the change from 0 to 1.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxidle",
+     "bits": "[1]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive idle timeout interrupt injection. A change from 0 to 1 sets the raw flag of the same bit for software tests.\n\nUsage: Write 0 and then 1 for every injection; the level alone has no effect.\n\nValues:\n0x0 ready for the next injection (reset value);\n0x1 injection done on the change from 0 to 1.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_thr",
+     "bits": "[0]",
+     "type": "rw",
+     "reset": "0x0",
+     "description": "Receive threshold interrupt injection. A change from 0 to 1 sets the raw flag of the same bit for software tests.\n\nUsage: Write 0 and then 1 for every injection; the level alone has no effect.\n\nValues:\n0x0 ready for the next injection (reset value);\n0x1 injection done on the change from 0 to 1.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  },
+  {
+   "name": "uart_irq_sts",
+   "offset": "0x2C",
+   "description": "UART masked interrupt status register. Reports the enabled events that request an interrupt.",
+   "fields": [
+    {
+     "name": "reserved",
+     "bits": "[31:5]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": ""
+    },
+    {
+     "name": "frmerr",
+     "bits": "[4]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Framing error masked status. The raw flag combined with the enable of the same bit.\n\nUsage: Read in the interrupt service routine to find the cause; clear the cause through uart_irq_raw.\n\nValues:\n0x0 no interrupt from this event (reset value);\n0x1 this event requests an interrupt.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxlost",
+     "bits": "[3]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receive overrun masked status. The raw flag combined with the enable of the same bit.\n\nUsage: Read in the interrupt service routine to find the cause; clear the cause through uart_irq_raw.\n\nValues:\n0x0 no interrupt from this event (reset value);\n0x1 this event requests an interrupt.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "tx_thr",
+     "bits": "[2]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Transmit threshold masked status. The raw flag combined with the enable of the same bit.\n\nUsage: Read in the interrupt service routine to find the cause; clear the cause through uart_irq_raw.\n\nValues:\n0x0 no interrupt from this event (reset value);\n0x1 this event requests an interrupt.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rxidle",
+     "bits": "[1]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receive idle timeout masked status. The raw flag combined with the enable of the same bit.\n\nUsage: Read in the interrupt service routine to find the cause; clear the cause through uart_irq_raw.\n\nValues:\n0x0 no interrupt from this event (reset value);\n0x1 this event requests an interrupt.\n\nUnit: none.\n\nLimits: none."
+    },
+    {
+     "name": "rx_thr",
+     "bits": "[0]",
+     "type": "ro",
+     "reset": "0x0",
+     "description": "Receive threshold masked status. The raw flag combined with the enable of the same bit.\n\nUsage: Read in the interrupt service routine to find the cause; clear the cause through uart_irq_raw.\n\nValues:\n0x0 no interrupt from this event (reset value);\n0x1 this event requests an interrupt.\n\nUnit: none.\n\nLimits: none."
+    }
+   ]
+  }
+ ]
+}
