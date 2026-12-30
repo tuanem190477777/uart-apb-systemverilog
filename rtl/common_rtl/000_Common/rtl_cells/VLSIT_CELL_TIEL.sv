@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-12-30
  * Description  : Tie-low cell model. This model is synthesizable RTL; a real design uses the
  *                cell of the synthesis library instead.
