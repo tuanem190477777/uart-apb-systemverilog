@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-12-30
  * Description  : Adapter of APB-CSR-Generator to the library. It keeps the module name, the
  *                parameter and the port names that the generated CSR module instantiates

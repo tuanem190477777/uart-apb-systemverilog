@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/APB-CSR-Generator
  * Date         : 2026-12-30
  * Description  : APB4 CSR register interface with configurable access and CDC mode.
  *                PARA_ASYNCHRONOUS selects same-clock or asynchronous FIFO operation.

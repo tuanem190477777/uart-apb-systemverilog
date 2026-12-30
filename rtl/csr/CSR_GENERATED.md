@@ -15,9 +15,10 @@ Do not edit these files by hand (rule R-073). Change the workbook and run `vlsit
 | PARA_ASYNCHRONOUS default | 0 (register clock = i_clk_apb) |
 | Registers | 12 |
 | Generated | 2026-12-30T14:06:37 |
+| After generation | Three header comment lines removed from both files; the logic is unchanged |
 | Ports | 75 (checked against the workbook) |
 
 | File | SHA-256 |
 |---|---|
-| m_vlsit_csr_uart.sv | ae56724d2c8281f9db222b63bda9cf7db775d47f2951286356d3813ec7730e73 |
-| m_vlsit_csr_sync.sv | add1f2776347b47cb5a320d0ed3e424f980b448ae2dc1b806accf45541da9f82 |
+| m_vlsit_csr_uart.sv | 6e1376180d7f1d5afe3db7bba0c65361514cfd174819a1edb334014499e85ad2 |
+| m_vlsit_csr_sync.sv | 91e3ae7d7c455d446a0b670079e2171bebcd9980d611f408302f5ee215af8fa8 |
