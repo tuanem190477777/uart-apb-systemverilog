@@ -7,7 +7,6 @@
 | Top module and RTL baseline | m_uart_top, SHA-256 of all .sv files in sorted order starts with 7f04d2a088e9bcbf |
 | Version | 0.1 |
 | Date | 2026-12-30 |
-| Author | AI agent, Claude Opus 5.6 |
 | Evidence documents | verification/sim/logs, VLSIT_UART_HDS/VLSIT_UART_HDS.md |
 
 **How to read this report.** It holds the bugs found by the step `rtl_generation`. Each bug has one table and appears in no other step report. The overall report in the `spec/` folder lists the bugs of all steps with their history. The author fills the analysis rows, writes `Pending` in `Engineer Confirmation` and leaves `Engineer`, `Date` and `Resolution` empty; only the engineer who decides fills them.
