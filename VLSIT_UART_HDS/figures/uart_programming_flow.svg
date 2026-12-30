@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="1760" viewBox="160 80 1230 1760" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="160" y="80" width="1230" height="1760" fill="#FFFFFF"/>
+<rect x="580" y="110" width="280" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="136" text-anchor="middle">S01 [M]</text>
+<text x="720" y="158" text-anchor="middle">Read the version register</text>
+<rect x="560" y="250" width="320" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="285" text-anchor="middle">S02 [M]</text>
+<text x="720" y="307" text-anchor="middle">Disable both engines and wait</text>
+<text x="720" y="329" text-anchor="middle">for transmit idle</text>
+<rect x="570" y="430" width="300" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="456" text-anchor="middle">S03 [M]</text>
+<text x="720" y="478" text-anchor="middle">Write the baud rate divisor</text>
+<rect x="620" y="570" width="200" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="596" text-anchor="middle">S04 [M]</text>
+<text x="720" y="618" text-anchor="middle">Clear both FIFOs</text>
+<polygon points="720,700 890,760 720,820 550,760" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="756" text-anchor="middle">S05 [M]</text>
+<text x="720" y="778" text-anchor="middle">Interrupts wanted?</text>
+<rect x="1040" y="710" width="320" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1200" y="745" text-anchor="middle">S06 [O]</text>
+<text x="1200" y="767" text-anchor="middle">Set thresholds, clear flags,</text>
+<text x="1200" y="789" text-anchor="middle">enable interrupts</text>
+<rect x="590" y="910" width="260" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="945" text-anchor="middle">S07 [M]</text>
+<text x="720" y="967" text-anchor="middle">Enable transmitter and</text>
+<text x="720" y="989" text-anchor="middle">receiver</text>
+<polygon points="720,1080 850,1140 720,1200 590,1140" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="1136" text-anchor="middle">S08 [M]</text>
+<text x="720" y="1158" text-anchor="middle">Byte to send?</text>
+<rect x="1040" y="1110" width="320" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1200" y="1136" text-anchor="middle">S09 [O]</text>
+<text x="1200" y="1158" text-anchor="middle">Check room and write the byte</text>
+<polygon points="720,1280 860,1340 720,1400 580,1340" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="1336" text-anchor="middle">S10 [M]</text>
+<text x="720" y="1358" text-anchor="middle">Byte received?</text>
+<rect x="210" y="1310" width="180" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="300" y="1336" text-anchor="middle">S11 [O]</text>
+<text x="300" y="1358" text-anchor="middle">Read the byte</text>
+<polygon points="720,1480 860,1540 720,1600 580,1540" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="1536" text-anchor="middle">S12 [M]</text>
+<text x="720" y="1558" text-anchor="middle">Stop the UART?</text>
+<rect x="580" y="1690" width="280" height="100" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="720" y="1725" text-anchor="middle">S13 [O]</text>
+<text x="720" y="1747" text-anchor="middle">Wait for transmit end and</text>
+<text x="720" y="1769" text-anchor="middle">disable</text>
+<text x="919" y="748" text-anchor="middle">yes</text>
+<text x="742" y="848" text-anchor="middle">no</text>
+<text x="879" y="1128" text-anchor="middle">yes</text>
+<text x="742" y="1228" text-anchor="middle">no</text>
+<text x="551" y="1328" text-anchor="middle">yes</text>
+<text x="742" y="1428" text-anchor="middle">no</text>
+<text x="747" y="1628" text-anchor="middle">yes</text>
+<text x="884" y="1528" text-anchor="middle">no</text>
+<path d="M 720 170 L 720 250" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,250 714,238 726,238" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 350 L 720 430" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,430 714,418 726,418" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 490 L 720 570" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,570 714,558 726,558" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 630 L 720 700" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,700 714,688 726,688" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 890 760 L 1040 760" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1040,760 1028,766 1028,754" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 820 L 720 910" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,910 714,898 726,898" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1200 810 L 1200 960 L 850 960" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="850,960 862,954 862,966" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 1010 L 720 1080" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,1080 714,1068 726,1068" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 850 1140 L 1040 1140" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1040,1140 1028,1146 1028,1134" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 1200 L 720 1280" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,1280 714,1268 726,1268" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1200 1170 L 1200 1340 L 860 1340" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="860,1340 872,1334 872,1346" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 580 1340 L 390 1340" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="390,1340 402,1334 402,1346" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 1400 L 720 1480" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,1480 714,1468 726,1468" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 300 1370 L 300 1540 L 580 1540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="580,1540 568,1546 568,1534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 720 1600 L 720 1690" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="720,1690 714,1678 726,1678" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 860 1540 L 880 1540 L 880 1810 L 190 1810 L 190 1140 L 590 1140" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="590,1140 578,1146 578,1134" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

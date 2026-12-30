@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="820" viewBox="170 30 980 820" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="170" y="30" width="980" height="820" fill="#FFFFFF"/>
+<rect x="200" y="60" width="140" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="270" y="97" text-anchor="middle">Software</text>
+<rect x="460" y="60" width="200" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="560" y="97" text-anchor="middle">u_vlsit_csr_uart</text>
+<rect x="760" y="60" width="140" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="830" y="97" text-anchor="middle">u_uart_core</text>
+<rect x="940" y="60" width="180" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1030" y="97" text-anchor="middle">Remote terminal</text>
+<line x1="270" y1="120" x2="271" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="270" y1="120" x2="270" y2="820" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="560" y1="120" x2="561" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="560" y1="120" x2="560" y2="520" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="560" y1="554" x2="561" y2="554" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="560" y1="554" x2="560" y2="820" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="830" y1="120" x2="831" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="830" y1="120" x2="830" y2="820" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="1030" y1="120" x2="1031" y2="120" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<line x1="1030" y1="120" x2="1030" y2="820" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="415" y="160" text-anchor="middle">write uart_txdata</text>
+<text x="695" y="224" text-anchor="middle">write event, byte</text>
+<text x="415" y="288" text-anchor="middle">access complete</text>
+<text x="930" y="352" text-anchor="middle">8N1 frame</text>
+<text x="930" y="416" text-anchor="middle">8N1 frame</text>
+<text x="695" y="480" text-anchor="middle">event flag</text>
+<text x="550" y="544" text-anchor="middle">interrupt request</text>
+<text x="415" y="608" text-anchor="middle">read uart_rxdata</text>
+<text x="695" y="672" text-anchor="middle">read event</text>
+<text x="415" y="736" text-anchor="middle">byte and valid flag</text>
+<path d="M 270 170 L 560 170" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="560,170 548,176 548,164" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 560 234 L 830 234" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="830,234 818,240 818,228" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 560 298 L 270 298" fill="none" stroke="#000000" stroke-width="2.0" stroke-dasharray="8 4"/>
+<polygon points="270,298 282,292 282,304" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 830 362 L 1030 362" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1030,362 1018,368 1018,356" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1030 426 L 830 426" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="830,426 842,420 842,432" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 830 490 L 560 490" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="560,490 572,484 572,496" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 830 554 L 270 554" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="270,554 282,548 282,560" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 270 618 L 560 618" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="560,618 548,624 548,612" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 560 682 L 830 682" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="830,682 818,688 818,676" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 560 746 L 270 746" fill="none" stroke="#000000" stroke-width="2.0" stroke-dasharray="8 4"/>
+<polygon points="270,746 282,740 282,752" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="690" viewBox="220 240 1300 690" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="220" y="240" width="1300" height="690" fill="#FFFFFF"/>
+<rect x="480" y="370" width="840" height="450" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="580" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="536" text-anchor="middle">u_vlsit_csr_uart</text>
+<text x="700" y="558" text-anchor="middle">(m_vlsit_csr_uart)</text>
+<rect x="1060" y="510" width="180" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1150" y="536" text-anchor="middle">u_uart_core</text>
+<text x="1150" y="558" text-anchor="middle">(m_uart_core)</text>
+<rect x="560" y="680" width="280" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="706" text-anchor="middle">u_vlsit_tie_0, u_vlsit_tie_1</text>
+<text x="700" y="728" text-anchor="middle">(m_vlsit_tie)</text>
+<text x="340" y="536" text-anchor="middle">APB</text>
+<text x="340" y="558" text-anchor="middle">i_apb_*, o_apb_*</text>
+<text x="700" y="291" text-anchor="middle">CRAPB</text>
+<text x="700" y="313" text-anchor="middle">i_clk_apb, i_rst_n_apb</text>
+<text x="1298" y="411" text-anchor="end">TOP</text>
+<text x="1298" y="433" text-anchor="end">(m_uart_top)</text>
+<text x="845" y="516" text-anchor="middle">CFG</text>
+<text x="845" y="578" text-anchor="middle">STS</text>
+<text x="733" y="602" text-anchor="middle">TIE</text>
+<text x="1150" y="892" text-anchor="middle">o_int_uart</text>
+<text x="1415" y="512" text-anchor="middle">i_pad_uart_rx</text>
+<text x="1415" y="582" text-anchor="middle">o_pad_uart_tx</text>
+<path d="M 1150 570 L 1150 870" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1150,870 1144,858 1156,858" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1370 530 L 1240 530" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1240,530 1252,524 1252,536" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1240 550 L 1370 550" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1370,550 1358,556 1358,544" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 430 540 L 580 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="580,540 568,546 568,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 320 L 700 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,510 694,498 706,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 382 L 1150 382 L 1150 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1150,510 1144,498 1156,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 820 530 L 1060 530" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1060,530 1048,536 1048,524" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1060 550 L 820 550" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="820,550 832,544 832,556" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 680 L 700 570" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,570 706,582 694,582" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>
