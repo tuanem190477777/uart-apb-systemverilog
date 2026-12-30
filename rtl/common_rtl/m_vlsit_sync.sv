@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-12-30
  * Description  : Two-flop synchronizer for a one-bit asynchronous level. A change of i_async is
  *                visible on o_sync after two rising edges of i_clk_dst (one more when the change

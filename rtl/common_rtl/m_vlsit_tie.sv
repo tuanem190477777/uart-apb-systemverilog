@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-12-30
  * Description  : Constant value of up to 32 bits built from tie cells: one tie-high cell for each
  *                1 bit and one tie-low cell for each 0 bit. The cells keep each constant bit as a
