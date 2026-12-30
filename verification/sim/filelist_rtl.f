@@ -1,0 +1,9 @@
+../../rtl/m_uart_fifo.sv
+../../rtl/common_rtl/m_vlsit_sync.sv
+../../rtl/m_uart_core.sv
+../../rtl/csr/m_vlsit_csr_sync.sv
+../../rtl/csr/m_vlsit_csr_uart.sv
+../../rtl/common_rtl/000_Common/rtl_cells/VLSIT_CELL_TIEH.sv
+../../rtl/common_rtl/000_Common/rtl_cells/VLSIT_CELL_TIEL.sv
+../../rtl/common_rtl/m_vlsit_tie.sv
+../../rtl/m_uart_top.sv
