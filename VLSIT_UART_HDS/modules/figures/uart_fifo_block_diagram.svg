@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="650" viewBox="160 220 1310 650" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="160" y="220" width="1310" height="650" fill="#FFFFFF"/>
+<rect x="480" y="350" width="800" height="490" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="580" y="510" width="240" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="700" y="536" text-anchor="middle">Level and pointers</text>
+<text x="700" y="558" text-anchor="middle">(function)</text>
+<rect x="1010" y="510" width="160" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1090" y="536" text-anchor="middle">Byte storage</text>
+<text x="1090" y="558" text-anchor="middle">(function)</text>
+<rect x="1000" y="680" width="180" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1090" y="706" text-anchor="middle">Read selection</text>
+<text x="1090" y="728" text-anchor="middle">(function)</text>
+<text x="1385" y="547" text-anchor="middle">i_wr_data</text>
+<text x="1385" y="717" text-anchor="middle">o_rd_data</text>
+<text x="1258" y="391" text-anchor="end">u_uart_fifo</text>
+<text x="1258" y="413" text-anchor="end">(m_uart_fifo)</text>
+<text x="845" y="526" text-anchor="middle">WEN</text>
+<text x="700" y="738" text-anchor="middle">RPTR</text>
+<text x="1128" y="602" text-anchor="middle">MEMQ</text>
+<text x="325" y="491" text-anchor="middle">CMD</text>
+<text x="325" y="513" text-anchor="middle">i_wr_en, i_rd_en, i_clear</text>
+<text x="330" y="581" text-anchor="middle">LVL</text>
+<text x="330" y="603" text-anchor="middle">o_level, o_empty, o_full</text>
+<text x="700" y="271" text-anchor="middle">CRAPB</text>
+<text x="700" y="293" text-anchor="middle">i_clk_apb, i_rst_n_apb</text>
+<path d="M 430 530 L 580 530" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="580,530 568,536 568,524" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 580 550 L 430 550" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="430,550 442,544 442,556" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 300 L 700 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,510 694,498 706,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1330 540 L 1170 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1170,540 1182,534 1182,546" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1180 710 L 1330 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1330,710 1318,716 1318,704" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 362 L 1090 362 L 1090 510" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1090,510 1084,498 1096,498" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 820 540 L 1010 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1010,540 998,546 998,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1090 570 L 1090 680" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1090,680 1084,668 1096,668" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 570 L 700 710 L 1000 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1000,710 988,716 988,704" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>
