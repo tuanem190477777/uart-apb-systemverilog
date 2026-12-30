@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 860" width="1240" height="860" font-family="Arial, sans-serif" font-size="13">
+<defs><marker id="a111827" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+<rect width="1240" height="860" fill="#ffffff"/>
+<rect x="30" y="20" width="1130" height="56" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="595.0" y="44.0" text-anchor="middle" font-weight="bold">tests/t001_*.svh to tests/t018_*.svh</text>
+<text x="595.0" y="61.0" text-anchor="middle">one task per test; uses the tasks of env/tb_tasks.svh</text>
+<rect x="30" y="170" width="210" height="76" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="135.0" y="195.5" text-anchor="middle" font-weight="bold">clock and reset</text>
+<text x="135.0" y="212.5" text-anchor="middle">tb_uart_top, 50 MHz</text>
+<text x="135.0" y="229.5" text-anchor="middle">fast_reset</text>
+<rect x="260" y="170" width="210" height="76" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="365.0" y="195.5" text-anchor="middle" font-weight="bold">bus driver</text>
+<text x="365.0" y="212.5" text-anchor="middle">env/tb_tasks.svh</text>
+<text x="365.0" y="229.5" text-anchor="middle">xfer, wr, rd, init, put</text>
+<rect x="490" y="170" width="210" height="76" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="595.0" y="195.5" text-anchor="middle" font-weight="bold">serial line driver</text>
+<text x="595.0" y="212.5" text-anchor="middle">env/tb_tasks.svh</text>
+<text x="595.0" y="229.5" text-anchor="middle">line, send</text>
+<rect x="720" y="170" width="210" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="825.0" y="195.5" text-anchor="middle" font-weight="bold">tx_monitor</text>
+<text x="825.0" y="212.5" text-anchor="middle">env/tb_tasks.svh</text>
+<text x="825.0" y="229.5" text-anchor="middle">decodes frames, tx_match</text>
+<rect x="950" y="170" width="210" height="76" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1055.0" y="195.5" text-anchor="middle" font-weight="bold">metastability model</text>
+<text x="1055.0" y="212.5" text-anchor="middle">tb_uart_top, +META</text>
+<text x="1055.0" y="229.5" text-anchor="middle">delays the first stage</text>
+<rect x="30" y="380" width="1130" height="110" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="595.0" y="400" text-anchor="middle" font-weight="bold">dut: m_uart_top (CFG-BASE)</text>
+<rect x="60" y="418" width="300" height="56" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="210.0" y="442.0" text-anchor="middle" font-weight="bold">u_vlsit_csr_uart, u_vlsit_tie_0/1</text>
+<text x="210.0" y="459.0" text-anchor="middle">register block, constants</text>
+<rect x="400" y="418" width="420" height="56" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="610.0" y="442.0" text-anchor="middle" font-weight="bold">u_uart_core</text>
+<text x="610.0" y="459.0" text-anchor="middle">transmitter, receiver, two FIFOs, interrupt</text>
+<rect x="880" y="418" width="250" height="56" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1005.0" y="442.0" text-anchor="middle" font-weight="bold">u_uart_core.u_vlsit_sync</text>
+<text x="1005.0" y="459.0" text-anchor="middle">two-flop synchronizer</text>
+<rect x="30" y="600" width="330" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="195.0" y="625.5" text-anchor="middle" font-weight="bold">apb_checker (u_apb)</text>
+<text x="195.0" y="642.5" text-anchor="middle">env/apb_checker.sv</text>
+<text x="195.0" y="659.5" text-anchor="middle">A-APB-1 to A-APB-26</text>
+<rect x="430" y="600" width="330" height="76" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="595.0" y="625.5" text-anchor="middle" font-weight="bold">uart_checker (u_chk)</text>
+<text x="595.0" y="642.5" text-anchor="middle">env/uart_checker.sv</text>
+<text x="595.0" y="659.5" text-anchor="middle">SVA-001 to SVA-030, COV-001 to COV-006</text>
+<rect x="830" y="600" width="330" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="995.0" y="625.5" text-anchor="middle" font-weight="bold">uart_ref_model (u_ref)</text>
+<text x="995.0" y="642.5" text-anchor="middle">env/uart_ref_model.sv</text>
+<text x="995.0" y="659.5" text-anchor="middle">cycle model, compare SB-CYCLE</text>
+<rect x="30" y="760" width="1130" height="46" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<text x="595.0" y="787.5" text-anchor="middle" font-weight="bold">finish_test (tb_uart_top): PASS or FAIL</text>
+<rect x="85" y="824" width="24" height="22" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<rect x="266" y="824" width="24" height="22" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<rect x="497" y="824" width="24" height="22" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="771" y="824" width="24" height="22" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="990" y="824" width="24" height="22" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<rect x="1054" y="824" width="24" height="22" rx="4" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.6"/>
+<polyline points="365,76 365,170" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="595,76 595,170" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="135,76 135,170" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="825,170 825,76" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="135,246 135,380" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="330,246 330,380" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="400,380 400,246" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="595,246 595,380" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="825,380 825,246" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="1010,246 1010,418" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ab91c1c)"/>
+<polyline points="195,490 195,600" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="595,490 595,600" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ab45309)"/>
+<polyline points="960,490 960,600" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="1135,246 1135,350 1180,350 1180,638 1160,638" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="195,676 195,760" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="595,676 595,760" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="995,676 995,760" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<polyline points="1160,48 1210,48 1210,783 1160,783" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#a111827)"/>
+<text x="371" y="126" fill="#111827" text-anchor="start" font-size="12">calls</text>
+<text x="601" y="126" fill="#111827" text-anchor="start" font-size="12">calls</text>
+<text x="141" y="126" fill="#111827" text-anchor="start" font-size="12">calls</text>
+<text x="831" y="126" fill="#111827" text-anchor="start" font-size="12">bytes, times</text>
+<text x="141" y="305" fill="#111827" text-anchor="start" font-size="12">i_clk_apb,</text>
+<text x="141" y="321" fill="#111827" text-anchor="start" font-size="12">i_rst_n_apb</text>
+<text x="336" y="290" fill="#111827" text-anchor="start" font-size="12">i_apb_*</text>
+<text x="406" y="340" fill="#111827" text-anchor="start" font-size="12">o_apb_*</text>
+<text x="601" y="313" fill="#111827" text-anchor="start" font-size="12">i_pad_uart_rx</text>
+<text x="831" y="313" fill="#111827" text-anchor="start" font-size="12">o_pad_uart_tx</text>
+<text x="1016" y="313" fill="#b91c1c" text-anchor="start" font-size="12">force reg_sync_0</text>
+<text x="201" y="548" fill="#111827" text-anchor="start" font-size="12">all APB signals</text>
+<text x="601" y="548" fill="#b45309" text-anchor="start" font-size="12">pins and internal signals</text>
+<text x="954" y="548" fill="#111827" text-anchor="end" font-size="12">APB inputs, all outputs</text>
+<text x="1174" y="545" fill="#111827" text-anchor="end" font-size="12">rx_resolved</text>
+<text x="201" y="722" fill="#111827" text-anchor="start" font-size="12">hits, fails</text>
+<text x="601" y="722" fill="#111827" text-anchor="start" font-size="12">hits, fails, coverage</text>
+<text x="1001" y="722" fill="#111827" text-anchor="start" font-size="12">cycles, reads, mismatches</text>
+<text x="1204" y="722" fill="#111827" text-anchor="end" font-size="12">chk results</text>
+<text x="30" y="839" fill="#111827" text-anchor="start" font-size="12">Legend</text>
+<text x="116" y="839" fill="#111827" text-anchor="start" font-size="12">Active: drives the DUT</text>
+<text x="297" y="839" fill="#111827" text-anchor="start" font-size="12">Passive: outputs and pins only</text>
+<text x="528" y="839" fill="#111827" text-anchor="start" font-size="12">Passive, reads signals inside the DUT</text>
+<text x="802" y="839" fill="#111827" text-anchor="start" font-size="12">Injects into the DUT (force)</text>
+<text x="1021" y="839" fill="#111827" text-anchor="start" font-size="12">RTL</text>
+<text x="1085" y="839" fill="#111827" text-anchor="start" font-size="12">Control and verdict</text>
+</svg>
