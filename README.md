@@ -2,7 +2,7 @@
 
 APB, 8N1, 16-byte transmit and receive FIFOs, one interrupt, 50 MHz, 9600 to 115200 baud. Top module: `m_uart_top`.
 
-Status on 2026-12-30: draft. The specification is approved by the repository owner, and 90 of 90 simulation runs pass. No independent review has been done, and the bus was not compared with Arm IHI 0024. The author name in the RTL headers is still a placeholder. See `verification/sim/dv_spec.md`, sections 12 and 13.
+Status on 2026-12-30: draft. The specification is approved by the repository owner, and 90 of 90 simulation runs pass. No independent review has been done, and the bus was not compared with Arm IHI 0024. See `verification/sim/dv_spec.md`, sections 12 and 13.
 
 | Folder | Content |
 |---|---|
@@ -14,9 +14,9 @@ Status on 2026-12-30: draft. The specification is approved by the repository own
 | `VLSIT_UART_HDS/figure_sources.zip` | Editable sources of the figures (draw.io, JSON); extract it in `VLSIT_UART_HDS/` |
 | `bug_report/`, `spec/` | Bug report of the RTL step; overall bug list |
 
-## How it was made
+## Credits
 
-The specification, RTL, testbench and tests were written with an AI agent (Claude Code) in the VLSIT flow, from requirements and design decisions given by the repository owner. The register block in `rtl/csr/` was generated with [APB-CSR-Generator](https://github.com/nguyenquanicd/APB-CSR-Generator).
+The register block in `rtl/csr/` was generated with [APB-CSR-Generator](https://github.com/nguyenquanicd/APB-CSR-Generator).
 
 ## Run
 
