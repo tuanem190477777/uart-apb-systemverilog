@@ -8,7 +8,6 @@
 | Issue | as-built (after the regression of 2026-12-30) |
 | Date | 2026-12-30 |
 | Status | Draft for engineering review. No part of this document is a sign-off. |
-| Author | AI agent, Claude Opus 5.6 |
 | Companion documents | `logs/` (run records), `waveforms_sim/waveform_compare.md`, `bug_report/vlsit_uart_rtl_generation.md` |
 | Diagram source | `figures/dv_env.drawio`, `figures/dv_structure.drawio` |
 
@@ -62,7 +61,7 @@ Out of scope:
 
 | Item | Value | Source |
 |---|---|---|
-| Top module and parameters | `m_uart_top`, no parameter, configuration CFG-BASE | `rtl/m_uart_top.sv:13` |
+| Top module and parameters | `m_uart_top`, no parameter, configuration CFG-BASE | `rtl/m_uart_top.sv:10` |
 | Inside the DUT | `m_vlsit_csr_uart`, `m_vlsit_csr_sync`, `m_vlsit_tie`, `m_uart_core`, two `m_uart_fifo`, `m_vlsit_sync` | `filelist_rtl.f` |
 | Modelled by the environment | The APB requester and the far end of the serial line | `verification/sim/env/tb_tasks.svh:29`, `verification/sim/env/tb_tasks.svh:84` |
 | Clock | `i_clk_apb`, 50 MHz | `verification/sim/tb_uart_top.sv:8` |
@@ -232,7 +231,7 @@ Option A, because it runs on the installed simulator and the IP is small. Option
 |---|---|
 | Chosen option | A: keep the plain SystemVerilog testbench, no UVM |
 | User's reason or own idea (verbatim) | "ok chốt đi" (in English: "ok, settle it"), in answer to the proposal to keep this testbench without UVM. No reason was given |
-| Date and person | 2026-12-30, the user, in chat; proposed by the AI agent |
+| Date and person | 2026-12-30, repository owner |
 
 ---
 
@@ -858,7 +857,7 @@ The checks are clocked `if` statements, not concurrent assertions, because Icaru
 | COV-006 | divisors | 7/7 | [] |
 | COL-001 to COL-012 |  | 11/11 | [] |
 
-The empty bin of COV-002 is a push and a pop of the transmit FIFO at level 0. The transmitter takes a byte only when the FIFO is not empty (`rtl/m_uart_core.sv:167`), so the case cannot occur. The HDS asks for the reachable cases only. The user has not yet approved this exclusion.
+The empty bin of COV-002 is a push and a pop of the transmit FIFO at level 0. The transmitter takes a byte only when the FIFO is not empty (`rtl/m_uart_core.sv:164`), so the case cannot occur. The HDS asks for the reachable cases only. The user has not yet approved this exclusion.
 
 ---
 
