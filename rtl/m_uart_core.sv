@@ -1,8 +1,5 @@
 /*
  * Project      : VLSIT_UART
- * Author       : <USER_NAME> (user)
- * AI Flow      : VLSIT RTL Generator AI Automation Flow
- * AI Flow Page : https://github.com/nguyenquanicd/VLSIT_RTL_Generator_AI_Model
  * Date         : 2026-12-30
  * Description  : All UART logic between the register block and the pins: baud tick, transmitter,
  *                receiver, access to the two FIFOs, receive timeout and interrupt. The frame is
